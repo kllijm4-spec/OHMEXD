@@ -1,6 +1,4 @@
 --// OHM-EXD (PURPLE-PINK SMOOTH EDITION v2 - GITHUB EXECUTE READY)
---// Ready for GitHub Raw + loadstring(game:HttpGet("YOUR_RAW_URL"))()
-
 if not game:IsLoaded() then
     game.Loaded:Wait()
 end
@@ -13,7 +11,6 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local MarketplaceService = game:GetService("MarketplaceService")
 
--- [Global Settings]
 local Tracer_Color = Color3.fromRGB(236, 72, 153)
 local ID_Label_Color = Color3.fromRGB(216, 115, 255)
 local RGB_Tracer, RGB_ID = false, false
@@ -23,7 +20,6 @@ local deepBypassActive = false
 local customTrollId = ""
 local hasDrawing = (typeof(Drawing) == "table" or typeof(Drawing) == "function") and pcall(function() return Drawing.new end)
 
--- [Caches]
 local songNameCache = {}
 local fetchingIds = {}
 
@@ -45,7 +41,6 @@ local function getSongNameAsync(idStr, onResolved)
     return "กำลังดึงชื่อเพลง..."
 end
 
--- [Strict Music-Only Filter: ตัดเสียงเดิน กระโดด รถ อากาศ เอฟเฟกต์]
 local DEFAULT_CHAR_SOUNDS = {
     running = true, jumping = true, landing = true, climbing = true,
     swimming = true, freefalling = true, gettingup = true, died = true, splash = true
@@ -85,7 +80,6 @@ local function isMusicSound(v)
     return true
 end
 
--- [Theme Palette: Purple & Pink Smooth]
 local THEME = {
     BgDark = Color3.fromRGB(20, 11, 32),
     BgPanel = Color3.fromRGB(30, 17, 46),
@@ -128,7 +122,6 @@ local function addGradient(inst, c1, c2, rot)
     return g
 end
 
--- ================== 🔥 GOD SYSTEM ACTIVE ==================
 local function fireGodSystem()
     local scanning, espEnabled = false, false
     local saved, seen, espList, tracers = {}, {}, {}, {}
@@ -146,7 +139,6 @@ local function fireGodSystem()
     gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
     gui.Parent = playerGui
 
-    -- [🧠 แจ้งเตือนขนาดกะทัดรัด มุมล่างขวาจอ]
     local function notifySide(msg, title, col)
         local accent = col or THEME.AccentPink
         local nF = Instance.new("Frame", gui)
@@ -216,7 +208,6 @@ local function fireGodSystem()
         end)
     end
 
-    -- [Main Window Frame - ขนาดกะทัดรัด + เริ่มต้นหดแล้วขยายตอนรัน]
     local TARGET_SIZE = UDim2.new(0, 560, 0, 355)
     local frame = Instance.new("Frame", gui)
     frame.Name = "MainFrame"
@@ -231,7 +222,6 @@ local function fireGodSystem()
     addStroke(frame, THEME.AccentPink, 1.8, 0.25)
     addGradient(frame, Color3.fromRGB(26, 13, 42), Color3.fromRGB(45, 16, 54), 135)
 
-    -- 🎬 ฉากเริ่มรัน: ขยาย UI จากหดกลับมาขนาดเท่าเดิมอย่างสมูท
     task.defer(function()
         TweenService:Create(
             frame,
@@ -240,7 +230,6 @@ local function fireGodSystem()
         ):Play()
     end)
 
-    -- [Header / Top Bar + Drag System]
     local header = Instance.new("Frame", frame)
     header.Size = UDim2.new(1, 0, 0, 42)
     header.BackgroundColor3 = THEME.BgPanel
@@ -276,7 +265,6 @@ local function fireGodSystem()
     addCorner(subBadge, UDim.new(1, 0))
     addGradient(subBadge, THEME.AccentPurple, THEME.AccentPink, 0)
 
-    -- [Drag System on Header]
     local dragging, dragInput, dragStart, startPos
     header.InputBegan:Connect(function(input)
         if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
@@ -302,7 +290,6 @@ local function fireGodSystem()
         end
     end)
 
-    -- [Sidebar: 3 เมนู (เพลง / ทาสี / บอท)]
     local sidebar = Instance.new("Frame", frame)
     sidebar.Size = UDim2.new(0, 128, 1, -56)
     sidebar.Position = UDim2.new(0, 10, 0, 49)
@@ -319,7 +306,6 @@ local function fireGodSystem()
     sidePad.PaddingLeft = UDim.new(0, 7)
     sidePad.PaddingRight = UDim.new(0, 7)
 
-    -- [Content Container]
     local contentArea = Instance.new("Frame", frame)
     contentArea.Size = UDim2.new(1, -156, 1, -56)
     contentArea.Position = UDim2.new(0, 146, 0, 49)
@@ -385,7 +371,6 @@ local function fireGodSystem()
         return page, btn
     end
 
-    -- [UI Helper: Smooth Left-Right Toggle Switch with Small Description Below]
     local function createToggle(parent, title, desc, defaultState, callback)
         local state = defaultState or false
 
@@ -458,7 +443,6 @@ local function fireGodSystem()
         end
     end
 
-    -- [UI Helper: Action Button Card]
     local function createActionBtn(parent, title, desc, btnColor, callback)
         local btn = Instance.new("TextButton", parent)
         btn.Size = UDim2.new(1, 0, 0, 50)
@@ -500,12 +484,10 @@ local function fireGodSystem()
         return btn
     end
 
-    -- ================== 📑 3 MENUS SETUP ==================
     local musicPage, _ = createTabPage("music", "🎵", "เพลง")
     local colorPage, _ = createTabPage("color", "🎨", "สี ESP")
     local botPage, _   = createTabPage("bot",   "🤖", "บอท")
 
-    -- [MENU 1: 🎵 เพลง (ดูดเพลง + ชื่อเพลงลงท้ายไอดี + กรอบแสดงไอดี + คัดลอก + ล้างค่า)]
     createToggle(
         musicPage,
         "🎧 ดูดเพลง (พร้อมชื่อเพลง)",
@@ -522,4 +504,25 @@ local function fireGodSystem()
     logContainer.BackgroundColor3 = Color3.fromRGB(16, 8, 26)
     logContainer.BackgroundTransparency = 0.1
     addCorner(logContainer, UDim.new(0, 11))
-    addStroke(logContainer, THEME.AccentPink,
+    addStroke(logContainer, THEME.AccentPink, 1.2, 0.4)
+
+    local logScroll = Instance.new("ScrollingFrame", logContainer)
+    logScroll.Size = UDim2.new(1, -14, 1, -14)
+    logScroll.Position = UDim2.new(0, 7, 0, 7)
+    logScroll.BackgroundTransparency = 1
+    logScroll.BorderSizePixel = 0
+    logScroll.ScrollBarThickness = 3
+    logScroll.ScrollBarImageColor3 = THEME.AccentPink
+    logScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+    logScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+
+    local logBox = Instance.new("TextBox", logScroll)
+    logBox.Size = UDim2.new(1, -6, 0, 116)
+    logBox.AutomaticSize = Enum.AutomaticSize.Y
+    logBox.MultiLine = true
+    logBox.ClearTextOnFocus = false
+    logBox.TextEditable = false
+    logBox.Text = "--- OHM-EXD AUDIO LOG ---"
+    logBox.TextColor3 = Color3.fromRGB(240, 185, 255)
+    logBox.BackgroundTransparency = 1
+    logBox.TextXAlignment = Enum.TextXAlignment
